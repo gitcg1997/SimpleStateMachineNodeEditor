@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reactive.Linq;
 using ReactiveUI;
@@ -71,7 +71,7 @@ namespace SimpleStateMachineNodeEditor.ViewModel
             if (Theme == Themes.noCorrect) Theme = Themes.Dark;
             SetTheme(Theme);
             Cutter = new CutterViewModel(this);
-            Nodes.Connect().ObserveOnDispatcher().Bind(NodesForView).Subscribe();
+            Nodes.Connect().ObserveOn(RxApp.MainThreadScheduler).Bind(NodesForView).Subscribe();
             SetupCommands();
             SetupSubscriptions();
             SetupStartState();

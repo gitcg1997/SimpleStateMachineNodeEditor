@@ -1,4 +1,4 @@
-﻿using DynamicData;
+using DynamicData;
 using DynamicData.Binding;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
@@ -57,7 +57,7 @@ namespace SimpleStateMachineNodeEditor.ViewModel
             bool debugEnable = DebugEnable.HasValue && DebugEnable.Value;
             bool displayAll = this.NodesCanvas.DisplayMessageType == TypeMessage.All;
 
-            ConnectToMessages = this.NodesCanvas.Messages.ToObservableChangeSet().Filter(x => CheckForDisplay(x.TypeMessage)).ObserveOnDispatcher().Bind(Messages).DisposeMany().Subscribe();
+            ConnectToMessages = this.NodesCanvas.Messages.ToObservableChangeSet().Filter(x => CheckForDisplay(x.TypeMessage)).ObserveOn(RxApp.MainThreadScheduler).Bind(Messages).DisposeMany().Subscribe();
 
             bool CheckForDisplay(TypeMessage typeMessage)
             {

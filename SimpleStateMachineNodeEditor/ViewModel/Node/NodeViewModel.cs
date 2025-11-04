@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Media;
 using System.Reactive.Linq;
@@ -16,7 +16,7 @@ using System.Collections.ObjectModel;
 
 namespace SimpleStateMachineNodeEditor.ViewModel
 {
-    public partial class NodeViewModel : ReactiveValidationObject<NodeViewModel>
+    public partial class NodeViewModel : ReactiveValidationObject
     {
         [Reactive] public Point Point1 { get; set; }
         [Reactive] public Point Point2 { get; set; }
@@ -54,7 +54,7 @@ namespace SimpleStateMachineNodeEditor.ViewModel
             Name = name;
             Zindex = nodesCanvas.Nodes.Count;
             Point1 = point;
-            Transitions.Connect().ObserveOnDispatcher().Bind(TransitionsForView).Subscribe();
+            Transitions.Connect().ObserveOn(RxApp.MainThreadScheduler).Bind(TransitionsForView).Subscribe();
             SetupConnectors();
 
             SetupCommands();
